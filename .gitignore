@@ -1,0 +1,23 @@
+# 自備素材：PDF 與抽出的文字檔有著作權，不進版控（只保留說明檔與空資料夾）
+Source/**
+!Source/README.md
+!Source/**/
+!Source/**/.gitkeep
+
+# 作業系統／編輯器雜項檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python 虛擬環境（code-drill 實跑驗證用，各機器自行重建）
+.venv/
+__pycache__/
+*.pyc
+
+# 本機專屬設定
+.claude/settings.local.json
+CLAUDE.local.md
+.obsidian/
+
+# 整改時移出的舊內容（個人紀錄與第三方素材），不公開
+.trash/

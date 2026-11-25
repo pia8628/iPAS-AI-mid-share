@@ -1,0 +1,165 @@
+/* ===== 考前戰情室：色票與面板沿用作者個人首頁的配色，
+   深色主題＝胡桃木＋黃銅；淺色主題＝橡木＋奶油白。改旅店色票時這裡要跟著改 ===== */
+
+body.theme-dark .hs-hub, body.theme-dark .hs-dash, body.theme-dark .hs-tip, body.theme-dark .hs-home {
+  --bg: #1a1410; --panel: #231a14; --panel-2: #1d1611; --shelf: #17110d;
+  --line: rgba(184,154,106,.22); --line-strong: #7d6747;
+  --text: #e8dcc8; --muted: #a8977c; --faint: #6f6352;
+  --brass: #b89a6a; --brass-hi: #d6bd8c;
+  --wood: #4a3626; --wood-hi: #5e4632;
+  --ok: #8fa36f; --warn: #c39a55; --idle: #7d7466; --alert: #b9785f;
+  --h0: #2c231b; --h1: #45372a; --h2: #67523a; --h3: #917452; --h4: #c8a56c;
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 28px rgba(0,0,0,.28);
+  --grain: rgba(255,240,220,.018);
+}
+body.theme-light .hs-hub, body.theme-light .hs-dash, body.theme-light .hs-tip, body.theme-light .hs-home {
+  --bg: #eee5d7; --panel: #f9f4eb; --panel-2: #f1e8d9; --shelf: #e7dccb;
+  --line: rgba(120,90,55,.2); --line-strong: #b59a72;
+  --text: #3a2d22; --muted: #7a6650; --faint: #a8977c;
+  --brass: #9c7a4e; --brass-hi: #7d5f38;
+  --wood: #9a7a58; --wood-hi: #b39270;
+  --ok: #6f8a4f; --warn: #b07f35; --idle: #a39a8c; --alert: #a5583f;
+  --h0: #e9dfcf; --h1: #dcc7a5; --h2: #c8a87a; --h3: #a9834f; --h4: #7d5a2e;
+  --shadow: 0 1px 2px rgba(60,40,20,.06), 0 10px 28px rgba(60,40,20,.07);
+  --grain: rgba(90,60,30,.025);
+}
+.hs-hub, .hs-dash, .hs-tip { --serif: "Noto Serif TC", "Source Han Serif TC", "Noto Serif CJK TC", "PMingLiU", serif; }
+
+/* 首頁整頁：細木紋底、四周留邊 */
+.markdown-preview-view.hs-home, .markdown-source-view.hs-home, .markdown-source-view.hs-home .cm-scroller {
+  background: repeating-linear-gradient(90deg, var(--grain) 0 1px, transparent 1px 7px), var(--bg); }
+.hs-home .block-language-dataviewjs { padding: 16px 40px 32px; }
+@media (max-width: 700px) { .hs-home .block-language-dataviewjs { padding: 8px 14px 20px; } }
+
+.hs-hub { color: var(--text); font-family: var(--font-interface, sans-serif); line-height: 1.55; }
+.hs-hub .hs-out { font-family: var(--serif); font-weight: 700; color: var(--text); }
+.hs-hub .hs-pi, .hs-hub .hs-note i { display: none; }
+
+/* 標題列：不加框，一條黃銅細線收尾 */
+.hs-hub .hs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
+.hs-hub .hs-bt { font-size: 30px; letter-spacing: .28em; }
+.hs-hub .hs-bs { font-size: 12.5px; color: var(--muted); letter-spacing: .08em; margin-top: 2px; }
+.hs-hub .hs-clock { text-align: right; }
+.hs-hub .hs-clock small { display: block; color: var(--muted); font-size: 12.5px; letter-spacing: .08em; }
+.hs-hub .hs-clock b { font-size: 30px; font-weight: 500; letter-spacing: .06em; color: var(--brass-hi); }
+
+/* 兩欄 */
+.hs-hub .hs-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.hs-hub .hs-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+@media (max-width: 900px) { .hs-hub .hs-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* 面板：霧面底、1px 細框 */
+.hs-hub .hs-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+.hs-hub .hs-panel.wide { margin-top: 22px; }
+.hs-hub .hs-ph { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 22px; padding: 16px 0 10px; border-bottom: 1px solid var(--line); }
+.hs-hub .hs-pt { font-size: 16px; letter-spacing: .2em; }
+.hs-hub .hs-pt::before { content: ""; display: inline-block; width: 14px; height: 1px; margin-right: 10px; vertical-align: middle; background: var(--brass); }
+.hs-hub .hs-ps { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.hs-hub .hs-edit { margin-left: auto; font-size: 12px; color: var(--brass); cursor: pointer; letter-spacing: .06em; }
+.hs-hub .hs-edit:hover { color: var(--brass-hi); }
+.hs-hub .hs-pb { padding: 14px 22px 18px; }
+
+/* 共用小元件 */
+.hs-hub .hs-sec { font-size: 11px; color: var(--brass); letter-spacing: .24em; margin: 12px 0 4px; }
+.hs-hub .hs-sec:first-child { margin-top: 0; }
+.hs-hub .hs-link { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted); cursor: pointer; letter-spacing: .06em;
+  border-bottom: 1px solid var(--line-strong); }
+.hs-hub .hs-link:hover { color: var(--brass-hi); }
+.hs-hub .hs-empty { color: var(--faint); font-size: 13.5px; padding: 6px 0; }
+.hs-hub .hs-calm { color: var(--muted); font-size: 13.5px; padding: 6px 0; font-family: var(--serif); }
+.hs-hub .hs-parch { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 3px;
+  background: var(--panel-2); border: 1px solid var(--line); border-left: 2px solid var(--brass); }
+.hs-hub .hs-parch b { font-family: var(--serif); font-size: 17px; font-weight: 700; }
+.hs-hub .hs-parch span { font-size: 13px; color: var(--muted); }
+
+/* 展開清單 */
+.hs-hub .hs-fold { margin-top: 12px; }
+.hs-hub .hs-fold summary { list-style: none; cursor: pointer; font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
+.hs-hub .hs-fold summary::-webkit-details-marker { display: none; }
+.hs-hub .hs-flist { margin-top: 8px; padding: 4px 12px; border-radius: 3px; background: var(--panel-2); border: 1px solid var(--line); }
+.hs-hub .hs-frow { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 13px; cursor: pointer; }
+.hs-hub .hs-frow + .hs-frow { border-top: 1px solid var(--line); }
+.hs-hub .hs-frow:hover { color: var(--brass-hi); }
+.hs-hub .hs-frow small { color: var(--faint); white-space: nowrap; }
+
+/* ===== 以下為戰情室專屬元件 ===== */
+
+/* 戰情室頁面放寬可讀行寬，兩欄才排得開 */
+.hs-war-page { --file-line-width: 1320px; }
+
+/* 教練下一步的主標比旅店羊皮紙小一號 */
+.hs-war .hs-coach b { font-size: 15.5px; }
+
+/* 標題列右側：按鈕＋倒數 */
+.hs-war .hs-war-side { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.hs-war .hs-war-btns { display: flex; gap: 8px; padding-bottom: 6px; }
+.hs-war .hs-war-btn { font-size: 12px; letter-spacing: .08em; color: var(--muted); padding: 4px 12px; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 3px; background: var(--panel); }
+.hs-war .hs-war-btn:hover { color: var(--brass-hi); border-color: var(--brass); }
+.hs-war .hs-clock b { font-size: 40px; line-height: 1; }
+.hs-war .hs-clock b em { font-style: normal; font-size: 16px; color: var(--muted); }
+
+/* 教練下一步：羊皮紙裡的四件事 */
+.hs-war .hs-coach { gap: 0; padding: 6px 18px; }
+.hs-war .hs-step { display: flex; gap: 14px; padding: 12px 0; }
+.hs-war .hs-step + .hs-step { border-top: 1px dashed var(--line-strong); }
+.hs-war .hs-step > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hs-war .hs-step small { font-size: 11.5px; color: var(--brass); letter-spacing: .12em; }
+.hs-war .hs-step.go b { cursor: pointer; }
+.hs-war .hs-step.go b:hover { color: var(--brass-hi); }
+.hs-war .hs-step .hs-fold { margin-top: 6px; }
+.hs-war .hs-sdot { flex: none; width: 7px; height: 7px; margin-top: 6px; transform: rotate(45deg); background: var(--brass); }
+.hs-war .hs-sdot.alert { background: var(--alert); } .hs-war .hs-sdot.warn { background: var(--warn); }
+.hs-war .hs-sdot.ok { background: var(--ok); }
+
+/* 章節地圖 */
+.hs-war .hs-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 6px 0 14px; }
+.hs-war .hs-tile { --c: var(--idle); position: relative; padding: 8px 9px 7px; border-radius: 3px; cursor: pointer; min-width: 0;
+  background: var(--panel-2); border: 1px solid var(--line); border-top: 2px solid var(--c); transition: background .15s; }
+.hs-war .hs-tile:hover { background: var(--shelf); }
+.hs-war .hs-tile.t-pass { --c: var(--ok); } .hs-war .hs-tile.t-mix { --c: var(--brass); }
+.hs-war .hs-tile.t-fail { --c: var(--warn); } .hs-war .hs-tile.t-none { --c: var(--line); }
+.hs-war .hs-tile.hot { box-shadow: 0 0 0 1px var(--alert) inset; border-color: var(--alert); border-top-color: var(--c); }
+.hs-war .hs-tile.cut, .hs-war .hs-tile.t-none { opacity: .62; }
+.hs-war .hs-tc { display: flex; justify-content: space-between; align-items: baseline; }
+.hs-war .hs-tc b { font-size: 16px; letter-spacing: .02em; color: var(--c); }
+.hs-war .hs-tile.t-none .hs-tc b { color: var(--faint); }
+.hs-war .hs-tc em { font-style: normal; font-size: 11px; color: var(--faint); letter-spacing: .06em; }
+.hs-war .hs-tn { font-size: 12px; line-height: 1.35; margin: 3px 0 4px; min-height: 2.7em; color: var(--text); }
+.hs-war .hs-tile small { font-size: 10.5px; color: var(--faint); }
+.hs-war .hs-war-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: var(--faint); }
+.hs-war .hs-war-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; vertical-align: -1px; border-radius: 1px; background: var(--idle); }
+.hs-war .hs-war-legend i.t-pass { background: var(--ok); } .hs-war .hs-war-legend i.t-mix { background: var(--brass); }
+.hs-war .hs-war-legend i.t-fail { background: var(--warn); }
+.hs-war .hs-war-legend i.hot { background: none; border: 1px solid var(--alert); box-sizing: border-box; }
+
+
+/* 目前戰績 2×2 */
+.hs-war .hs-war-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hs-war .hs-war-kpis div { text-align: center; padding: 12px 6px 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; }
+.hs-war .hs-war-kpis b { display: block; font-size: 28px; font-weight: 500; color: var(--brass-hi); line-height: 1.2; }
+.hs-war .hs-war-kpis .bad b { color: var(--alert); }
+.hs-war .hs-war-kpis small { color: var(--muted); font-size: 11.5px; letter-spacing: .04em; }
+
+/* 模擬考 */
+.hs-war .hs-mock { display: grid; grid-template-columns: 3.5em 1fr 2.5em; align-items: center; gap: 4px 12px; padding: 8px 0; cursor: pointer; }
+.hs-war .hs-mock + .hs-mock { border-top: 1px solid var(--line); }
+.hs-war .hs-mock > span { font-size: 14px; }
+.hs-war .hs-mock > b { font-size: 20px; text-align: right; color: var(--brass-hi); }
+.hs-war .hs-mock > small { grid-column: 2 / 4; font-size: 11px; color: var(--faint); }
+.hs-war .hs-mock:hover > span { color: var(--brass-hi); }
+.hs-war .hs-mbar { position: relative; height: 10px; background: var(--shelf); border: 1px solid var(--line); border-radius: 2px; }
+.hs-war .hs-mbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ok); border-radius: 1px; }
+.hs-war .hs-mbar.low i { background: var(--alert); }
+.hs-war .hs-mbar u { position: absolute; left: 70%; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .7; }
+
+/* 卡住的概念 */
+.hs-war .hs-war-alert { border-top: 2px solid var(--alert); }
+.hs-war .hs-stuck { padding: 10px 12px; margin-bottom: 8px; cursor: pointer; background: var(--panel-2); border-left: 2px solid var(--alert); border-radius: 0 3px 3px 0; }
+.hs-war .hs-stuck:hover { background: var(--shelf); }
+.hs-war .hs-sh { display: flex; justify-content: space-between; gap: 10px; }
+.hs-war .hs-sh em { font-style: normal; font-size: 11px; color: var(--alert); letter-spacing: .04em; }
+.hs-war .hs-stuck > b { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 600; }
+.hs-war .hs-sh small { font-size: 11px; color: var(--faint); white-space: nowrap; }
+.hs-war .hs-shield { margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
